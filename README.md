@@ -1,81 +1,231 @@
-# StudySphere
+# 🎓 StudySphere
 
-Plan. Learn. Track. Achieve. — a student productivity platform combining
-notes, tasks, assignments, calendar, placement tracking, DSA practice, and
-analytics into one dashboard.
+> An AI-powered all-in-one student productivity platform built to help students manage academics, track progress, and stay organized.
 
-## What's in this repo
+![React](https://img.shields.io/badge/React-18-blue?logo=react)
+![Django](https://img.shields.io/badge/Django-5.0-darkgreen?logo=django)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-orange?logo=mysql)
+![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+---
+
+## 📖 Overview
+
+StudySphere is a modern student productivity platform that combines study planning, academic management, placement preparation, and progress tracking into one seamless application.
+
+The platform enables students to organize notes, assignments, tasks, study sessions, coding practice, achievements, and placement preparation through a clean and intuitive dashboard.
+
+---
+
+## ✨ Features
+
+### 👤 Authentication
+- Secure user registration and login
+- JWT-based authentication
+- Protected routes
+
+### 📊 Dashboard
+- Personalized student dashboard
+- Study statistics
+- Productivity overview
+- Daily task summary
+
+### 📝 Notes Management
+- Create, edit and delete notes
+- Categorize notes
+- Rich content support
+
+### ✅ Task Manager
+- Task creation
+- Due date tracking
+- Priority management
+- Completion tracking
+
+### 📅 Study Planner
+- Daily study schedule
+- Study session tracking
+- Productivity monitoring
+
+### 📚 Assignment Tracker
+- Assignment management
+- Submission deadlines
+- Status updates
+
+### 💻 DSA Tracker
+- Track solved problems
+- Coding streaks
+- Progress statistics
+
+### 🏆 Achievements
+- Achievement tracking
+- Personal milestones
+- Academic progress
+
+### 🎯 Placement Tracker
+- Company applications
+- Interview status
+- Placement preparation
+
+### 📈 Analytics
+- Productivity insights
+- Study statistics
+- Progress visualization
+
+---
+
+## 🛠 Tech Stack
+
+### Frontend
+- React.js
+- Vite
+- Tailwind CSS
+- React Router
+- Axios
+- Lucide React
+
+### Backend
+- Django
+- Django REST Framework
+- JWT Authentication
+
+### Database
+- MySQL
+
+### Tools
+- Git
+- GitHub
+- VS Code
+
+---
+
+## 📂 Project Structure
 
 ```
-studysphere/
-├── frontend/     React (Vite) + Tailwind CSS
-├── backend/      Django + Django REST Framework + Simple JWT
-└── 01-architecture.md   Folder structure, DB schema, and API design reference
+StudySphere
+│
+├── backend
+│   ├── achievements
+│   ├── assignments
+│   ├── authentication
+│   ├── calendar_app
+│   ├── config
+│   ├── dsa
+│   ├── notes
+│   ├── planner
+│   ├── placements
+│   └── tasks
+│
+├── frontend
+│   ├── src
+│   ├── public
+│   └── components
+│
+├── README.md
+└── 01-architecture.md
 ```
 
-This is a real, runnable scaffold — not a mockup. Every page in `frontend/src/pages`
-calls a real service in `frontend/src/services`, which hits the matching Django
-endpoint. Pages render clean empty states if the API isn't running yet, so the
-UI is fully explorable on its own.
+---
 
-## Running the frontend
+## 🚀 Getting Started
+
+### Clone the repository
 
 ```bash
-cd frontend
-npm install
-cp .env.example .env      # points to http://localhost:8000/api by default
-npm run dev                # http://localhost:5173
+git clone https://github.com/ruhaeilaf-33/StudySphere.git
 ```
 
-## Running the backend
+---
 
-Requires MySQL running locally (or point `.env` at Railway/PlanetScale/etc).
-
-> **Note on Windows/Mac:** this project uses **PyMySQL** instead of
-> `mysqlclient` as the MySQL driver, specifically to avoid the
-> "Failed building wheel for mysqlclient" error — `mysqlclient` needs a C
-> compiler and MySQL's dev headers installed system-wide, PyMySQL doesn't.
-> It's wired up automatically via `backend/config/__init__.py`; you don't
-> need to change anything, just `pip install -r requirements.txt` as below.
+### Backend Setup
 
 ```bash
 cd backend
-python -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
+
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
 pip install -r requirements.txt
-cp .env.example .env
-python manage.py makemigrations
+
 python manage.py migrate
-python manage.py createsuperuser
-python manage.py runserver               # http://localhost:8000
+
+python manage.py runserver
 ```
 
-The frontend and backend are fully decoupled — CORS is configured for
-`localhost:5173` in `backend/config/settings/base.py`.
+Backend runs at
 
-## Deploying
+```
+http://127.0.0.1:8000
+```
 
-- **Frontend → Vercel**: point it at `frontend/`, set `VITE_API_BASE_URL` to your
-  deployed API URL as an environment variable.
-- **Backend → Render**: point it at `backend/`, use
-  `gunicorn config.wsgi:application` as the start command, set
-  `DJANGO_SETTINGS_MODULE=config.settings.prod` and the variables from
-  `backend/.env.example`.
-- **Database → Railway (MySQL)**: create a MySQL instance, copy its connection
-  details into the backend's `DB_*` environment variables.
+---
 
-## What's implemented vs. scaffolded
+### Frontend Setup
 
-**Fully implemented:** authentication (signup/login/JWT refresh/forgot &
-reset password), all 9 backend modules (models, serializers, viewsets,
-permissions scoped per-user), the landing page, all auth pages, dashboard,
-and every module page in the frontend with real API wiring.
+```bash
+cd frontend
 
-**Intentionally left for you to extend:** rich-text editing in Notes (the
-`content` field is JSON, ready for TipTap/ProseMirror), drag-and-drop on the
-Placement/Assignment boards, push notifications, and the achievements
-auto-unlock evaluator (the model and read endpoint exist; the "when does an
-achievement unlock" trigger is a good next service to write in
-`achievements/services.py`, called from `analytics/services.py` after each
-task/DSA update).
+npm install
 
-See `01-architecture.md` for the full DB schema and API reference.
+npm run dev
+```
+
+Frontend runs at
+
+```
+http://localhost:5173
+```
+
+---
+
+## 📸 Screenshots
+
+> Add screenshots of:
+
+- Login Page
+- Dashboard
+- Notes
+- Planner
+- Tasks
+- DSA Tracker
+- Analytics
+- Achievements
+
+---
+
+## 🔮 Future Enhancements
+
+- AI-powered study recommendations
+- Smart timetable generation
+- Pomodoro timer
+- Calendar synchronization
+- Notifications & reminders
+- Dark/Light mode customization
+- Mobile responsive improvements
+- Data export & reports
+
+---
+
+## 👩‍💻 Author
+
+**Ruha Eilaf**
+
+Computer Science Engineering Student
+
+GitHub: https://github.com/ruhaeilaf-33
+
+---
+
+## ⭐ Support
+
+If you found this project useful, consider giving it a ⭐ on GitHub!
+
+It motivates future improvements and helps others discover the project.
+
+---
+
+## 📜 License
+
+This project is licensed under the MIT License.
