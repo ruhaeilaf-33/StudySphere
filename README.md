@@ -180,20 +180,7 @@ http://localhost:5173
 
 ---
 
-## 📸 Screenshots
 
-> Add screenshots of:
-
-- Login Page
-- Dashboard
-- Notes
-- Planner
-- Tasks
-- DSA Tracker
-- Analytics
-- Achievements
-
----
 
 ## 🔮 Future Enhancements
 
